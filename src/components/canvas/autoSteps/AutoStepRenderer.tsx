@@ -6,6 +6,7 @@ import React from "react";
 import useCursorListener from "../../../hooks/Canvas/useCursorListener.ts";
 import useAutoStepPose from "../../../hooks/Pose/useAutoStepPose.ts";
 import useAutoStepDragListener from "../../../hooks/Canvas/useAutoStepDragListener.ts";
+import DriveToHolonomicStepType from "../../../types/AutoSteps/AutoStepTypes/DriveToHolonomicStepType.ts";
 import DriveToStepType from "../../../types/AutoSteps/AutoStepTypes/DriveToStepType.ts";
 import JumpToStepType from "../../../types/AutoSteps/AutoStepTypes/JumpToStep.ts";
 import useAutoStep from "../../../hooks/AutoSteps/useAutoStep.ts";
@@ -39,7 +40,7 @@ export default function AutoStepRenderer(props: AutoStepRendererProps) {
     // Actions
     const selectAutoStep = () => setSelectedAutoStepID(props.id);
 
-    const draggable = autoStep?.typeID === DriveToStepType.id || autoStep?.typeID === JumpToStepType.id;
+    const draggable = autoStep?.typeID === DriveToStepType.id || autoStep?.typeID === DriveToHolonomicStepType.id || autoStep?.typeID === JumpToStepType.id;
     const rotatable = autoStep?.typeID === RotateToStepType.id;
 
     if (!pose || !autoStep || index === undefined)
