@@ -2,6 +2,7 @@ import PanelContainer from "./PanelContainer.tsx";
 import InputGroup from "../common/input/InputGroup.tsx";
 import FlexNumericInput from "../common/input/FlexNumericInput.tsx";
 import useSelectedAutoStep from "../../hooks/AutoSteps/selected/useSelectedAutoStep.ts";
+import DriveToHolonomicStepType from "../../types/AutoSteps/AutoStepTypes/DriveToHolonomicStepType.ts";
 import DriveToStepType from "../../types/AutoSteps/AutoStepTypes/DriveToStepType.ts";
 import JumpToStepType from "../../types/AutoSteps/AutoStepTypes/JumpToStep.ts";
 import Pose, {DEFAULT_POSE} from "../../types/Pose.ts";
@@ -20,6 +21,7 @@ export default function TransformPanel() {
     // Check if Pose is Editable
     const isPoseEditable =
         autoStep?.typeID === DriveToStepType.id ||
+        autoStep?.typeID === DriveToHolonomicStepType.id ||
         autoStep?.typeID === JumpToStepType.id;
     if (!isPoseEditable || !autoStep)
         return null;
